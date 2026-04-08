@@ -1,0 +1,335 @@
+:root {
+    --primary: #8b5cf6;
+    --secondary: #06b6d4;
+    --accent: #f472b6;
+    --obsidian: #020617;
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --refractive-highlight: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%, rgba(255, 255, 255, 0.05) 100%);
+}
+
+@font-face {
+    font-family: 'Geist Mono';
+    src: url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap');
+}
+
+body {
+    background-color: var(--obsidian);
+    color: #f8fafc;
+    font-family: 'Geist Mono', 'Inter', sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+/* --- Immersive Background Layers --- */
+.admin-container {
+    position: relative;
+    background: radial-gradient(circle at 50% -20%, rgba(139, 92, 246, 0.15), transparent 70%),
+        radial-gradient(circle at 0% 100%, rgba(6, 182, 212, 0.1), transparent 50%);
+}
+
+.admin-container::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.admin-container::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(circle at center, black, transparent 80%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* --- Refractive Glass Cards --- */
+.glass-card {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 2rem;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--refractive-highlight);
+    pointer-events: none;
+    opacity: 0.2;
+}
+
+.glass-card:hover {
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+/* --- HUD sidebar --- */
+.sidebar {
+    width: 320px;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(30px);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+/* --- Glow Inputs --- */
+.glow-input {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+    color: white;
+    font-size: 0.85rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+}
+
+.glow-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(139, 92, 246, 0.05);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+}
+
+/* --- Deployment & Action Buttons --- */
+.deployment-btn {
+    background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 50%, #8b5cf6 100%);
+    background-size: 200% auto;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1.5rem 2.5rem;
+    border-radius: 1.25rem;
+    color: white;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.5);
+}
+
+.deployment-btn:hover:not(:disabled) {
+    background-position: right center;
+    transform: translateY(-5px) scale(1.005);
+    box-shadow: 0 25px 50px -15px rgba(139, 92, 246, 0.6);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* --- Terminal Panel --- */
+.terminal-panel {
+    background: rgba(0, 0, 0, 0.6) !important;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.terminal-header {
+    background: rgba(139, 92, 246, 0.1);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    padding: 1rem 1.5rem;
+}
+
+/* --- Orbs --- */
+.orb {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.2;
+    mix-blend-mode: screen;
+    z-index: -1;
+}
+
+.orb-1 {
+    top: -10%;
+    right: -10%;
+    background: var(--primary);
+    animation: float 30s infinite alternate;
+}
+
+.orb-2 {
+    bottom: -10%;
+    left: -10%;
+    background: var(--secondary);
+    animation: float 25s infinite alternate-reverse;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(100px, 50px) scale(1.1);
+    }
+}
+
+/* --- HUD Layout --- */
+.main-content {
+    flex: 1;
+    padding: 3rem 4rem;
+    max-width: 1800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.type-toggle-container {
+    padding: 0.5rem;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    gap: 0.5rem;
+}
+
+.type-toggle-btn {
+    padding: 0.75rem 2rem;
+    border-radius: 0.85rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.type-toggle-btn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 10px 20px -5px rgba(139, 92, 246, 0.4);
+}
+
+/* --- Scrollbar --- */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.3);
+    border-radius: 10px;
+}
+
+/* --- Subject Selector Grid --- */
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.subject-toggle-card {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.subject-toggle-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.subject-toggle-card:hover {
+    background: rgba(15, 23, 42, 0.6);
+    border-color: rgba(139, 92, 246, 0.3);
+    transform: translateY(-2px);
+}
+
+.subject-toggle-card:hover::before {
+    opacity: 1;
+}
+
+.subject-toggle-card.active {
+    background: rgba(139, 92, 246, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.15),
+        inset 0 0 10px rgba(139, 92, 246, 0.05);
+}
+
+.subject-toggle-card.active .icon-container {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 8px 16px rgba(139, 92, 246, 0.4);
+}
+
+.subject-toggle-card .icon-container {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.3);
+    transition: all 0.4s ease;
+}
+
+.subject-toggle-card .subject-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.4);
+    transition: color 0.3s;
+}
+
+.subject-toggle-card.active .subject-label {
+    color: white;
+}
+
+/* --- Dropzone --- */
+.drop-zone {
+    border: 2px dashed rgba(255, 255, 255, 0.08);
+    border-radius: 2.5rem;
+    height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.01);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.drop-zone:hover {
+    border-color: var(--primary);
+    background: rgba(139, 92, 246, 0.02);
+    transform: scale(0.995);
+}
